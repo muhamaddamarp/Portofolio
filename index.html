@@ -6,16 +6,45 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>M Damar Pangestu — Machine Learning & AI Systems Engineer</title>
   <meta name="description"
-    content="Portofolio M Damar Pangestu - Machine Learning & AI Systems Engineer. Spesialisasi dalam Large Language Models (LLM), Computer Vision, dan sistem MLOps berskala produksi.">
+    content="Portofolio M Damar Pangestu, Mahasiswa Kecerdasan Buatan & Robotika di Universitas Pakuan. Mendokumentasikan proses belajar dan project di bidang Machine Learning dan Robotics.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script>
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('js-anim-ready');
+    }
+  </script>
 </head>
 
 <body>
+  <!-- Intro Column-Curtain Preloader -->
+  <div class="intro-curtain" id="intro-curtain" aria-hidden="true">
+    <div class="curtain-columns">
+      <div class="curtain-col"></div>
+      <div class="curtain-col"></div>
+      <div class="curtain-col"></div>
+      <div class="curtain-col"></div>
+      <div class="curtain-col"></div>
+    </div>
+    <div class="curtain-brand">
+      <span class="curtain-kicker">WELCOME TO</span>
+      <span class="curtain-name">M DAMAR PANGESTU</span>
+      <span class="curtain-sub">AI &amp; ROBOTICS PORTFOLIO</span>
+      <span class="curtain-line"></span>
+    </div>
+  </div>
+
+  <!-- Custom Cursor Follower -->
+  <div class="cursor-follower" id="cursor-follower" aria-hidden="true">
+    <div class="cursor-ring"></div>
+  </div>
+
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
   <!-- Navigation Bar -->
   <header class="navbar" id="navbar">
@@ -30,16 +59,16 @@
 
       <div class="nav-status-badge">
         <span class="status-indicator"></span>
-        <span class="status-text">Open to AI/ML Opportunities</span>
+        <span class="status-text">Open for Discussion & Collaboration</span>
       </div>
 
       <nav class="nav-menu" id="nav-menu">
         <ul class="nav-links">
+          <li><a href="#hero" class="nav-link active" id="nav-link-home">Home</a></li>
           <li><a href="#projects" class="nav-link" id="nav-link-projects">Projects</a></li>
           <li><a href="#playground" class="nav-link" id="nav-link-playground">AI Demo</a></li>
           <li><a href="#arsenal" class="nav-link" id="nav-link-arsenal">Tech Skill</a></li>
           <li><a href="#experience" class="nav-link" id="nav-link-experience">Experience</a></li>
-          <li><a href="#contact" class="nav-link" id="nav-link-contact">Contact</a></li>
         </ul>
       </nav>
 
@@ -82,22 +111,69 @@
   <main>
     <!-- Hero Section -->
     <section class="hero-section" id="hero">
-      <div class="container hero-container">
+      <div class="hero-ambient" aria-hidden="true">
+        <div class="ambient-orb ambient-orb-1"></div>
+        <div class="ambient-orb ambient-orb-2"></div>
+      </div>
+      <div class="container hero-container hero-centered">
         <div class="hero-content">
           <div class="hero-badge">
             <span class="badge-icon">🎓</span>
-            <span>Mahasiswa AI & Robotika</span>
+            <span>M Damar Pangestu • AI &amp; Robotika</span>
           </div>
 
           <h1 class="hero-title">
-            Aspiring Machine Learning & AI Systems Engineer.
+            Aspiring Machine Learning &amp; AI Systems Engineer.
           </h1>
 
+          <!-- Centered Interactive Portrait Stage (fiqtor.pages.dev inspired) -->
+          <div class="hero-profile-aside hero-portrait-stage" id="hero-portrait-stage">
+            <div class="portrait-dot-matrix" aria-hidden="true"></div>
+            <div class="portrait-orbit-ring" aria-hidden="true"></div>
+
+            <div class="floating-pill pill-tl" aria-hidden="true">
+              <span class="fp-dot fp-cyan"></span>
+              <span>Python &amp; ML</span>
+            </div>
+            <div class="floating-pill pill-tr" aria-hidden="true">
+              <span class="fp-dot fp-emerald"></span>
+              <span>AI &amp; Robotics</span>
+            </div>
+            <div class="floating-pill pill-bl" aria-hidden="true">
+              <span class="fp-dot fp-purple"></span>
+              <span>Web Systems</span>
+            </div>
+            <div class="floating-pill pill-br" aria-hidden="true">
+              <span>📍 Bogor, ID</span>
+            </div>
+
+            <div class="interactive-portrait-wrap" id="interactive-portrait-wrap">
+              <div class="portrait-halo" aria-hidden="true"></div>
+              <canvas id="portrait-canvas" class="portrait-canvas" width="320" height="320"
+                aria-label="Interactive dot-matrix portrait of M Damar Pangestu"></canvas>
+              <img src="assets/images/mainprofile.jpeg" alt="M Damar Pangestu - Mahasiswa Kecerdasan Buatan & Robotika"
+                class="portrait-fallback-img" id="profile-avatar-img">
+              <div class="portrait-live-badge" title="Open for Collaboration">
+                <span class="status-dot-ping"></span>
+                <span>Interactive</span>
+              </div>
+            </div>
+
+            <div class="portrait-controls">
+              <button type="button" class="portrait-mode-btn active" id="btn-portrait-mode"
+                title="Ganti tampilan antara Dot-Matrix interaktif dan Foto asli">
+                <span class="pm-dot"></span>
+                <span id="portrait-mode-label">Dot-Matrix Mode</span>
+              </button>
+              <span class="portrait-hint">Gerakkan kursor di atas foto atau klik</span>
+            </div>
+          </div>
+
           <p class="hero-subtitle">
-            Halo! Saya <strong>M Damar Pangestu</strong>. Saya Mahasiswa program studi
-            <strong>Kecerdasan Buatan & Robotika</strong>. Saat ini sedang membangun fondasi di <strong>Python</strong>,
-            <strong>HTML/CSS/JS</strong>, dan <strong>Machine Learning</strong>. Serta mendokumentasikan prosesnya
-            disini.
+            Halo! Saya <strong>M Damar Pangestu</strong>, mahasiswa program studi
+            <strong>Kecerdasan Buatan &amp; Robotika</strong>. Saat ini sedang membangun fondasi di <strong>Python</strong>,
+            <strong>HTML/CSS/JS</strong>, dan <strong>Machine Learning</strong>, serta mendokumentasikan prosesnya
+            di sini.
           </p>
 
           <div class="hero-cta-group">
@@ -152,38 +228,34 @@
             </div>
           </div>
         </div>
-
-        <div class="hero-profile-aside">
-          <div class="profile-card">
-            <div class="profile-image-wrap">
-              <img src="assets/images/mainprofile.jpeg" alt="M Damar Pangestu - ML & AI Engineer" class="profile-avatar"
-                id="profile-avatar-img">
-              <div class="profile-status-ring">
-                <span class="status-dot-ping"></span>
-              </div>
-            </div>
-            <div class="profile-details">
-              <h3 class="profile-name">M Damar Pangestu</h3>
-              <p class="profile-role">Aspiring Machine Learning & AI Systems Engineer</p>
-              <div class="profile-tags">
-                <span class="p-tag">Python</span>
-                <span class="p-tag">HTML/CSS/JS</span>
-                <span class="p-tag">Machine Learning</span>
-              </div>
-            </div>
-            <div class="profile-card-footer">
-              <div class="location-badge">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                  <circle cx="12" cy="10" r="3"></circle>
-                </svg>
-                <span>Bogor, Indonesia</span>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
+
+    <!-- Infinite Tech Stack Marquee -->
+    <div class="tech-marquee-wrap" aria-label="Core Technologies">
+      <div class="tech-marquee-track">
+        <div class="tech-marquee-group">
+          <span class="marquee-item"><span class="marquee-dot"></span>Python</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Machine Learning</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>AI &amp; Robotics</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>HTML5 &amp; CSS3</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Vanilla JavaScript</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Computer Vision</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Antigravity IDE</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Git &amp; GitHub</span>
+        </div>
+        <div class="tech-marquee-group" aria-hidden="true">
+          <span class="marquee-item"><span class="marquee-dot"></span>Python</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Machine Learning</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>AI &amp; Robotics</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>HTML5 &amp; CSS3</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Vanilla JavaScript</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Computer Vision</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Antigravity IDE</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Git &amp; GitHub</span>
+        </div>
+      </div>
+    </div>
 
     <!-- Interactive AI Inference Playground -->
     <section class="playground-section" id="playground">
@@ -191,12 +263,12 @@
         <div class="section-header">
           <div class="section-tag">
             <span class="pulse-indicator"></span>
-            <span>Live Interactive Demo</span>
+            <span>Simulated Demo</span>
           </div>
           <h2 class="section-title">In-Browser Real-Time AI Inference Playground</h2>
           <p class="section-desc">
-            Uji coba simulasi pipeline NLP & Semantic Classification langsung di peramban Anda.
-            Lihat visualisasi token, latency eksekusi, serta confidence level secara real-time.
+            A simulated demo that illustrates how text classification (NLP) works. The results are not produced by a
+            real model yet. I will replace it with a real one as I learn.
           </p>
         </div>
 
@@ -312,6 +384,7 @@
             <div class="section-tag">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
               </svg>
               <span>Portofolio</span>
             </div>
@@ -326,7 +399,7 @@
         <div class="projects-grid" id="projects-grid">
           <article class="project-card" data-category="all" id="project-card-first">
             <div class="project-media">
-              <img src="assets/images/Project Web.jpeg" alt="Personal Web Portfolio" class="project-img" loading="lazy">
+              <img src="assets/images/ProjectWeb.jpeg" alt="Personal Web Portfolio" class="project-img" loading="lazy">
               <div class="project-badges">
                 <span class="badge badge-accent">Web Developer</span>
                 <span class="badge badge-live">Live</span>
@@ -379,6 +452,52 @@
               </div>
             </div>
           </article>
+
+          <!-- Project Card 2: Coming Soon -->
+          <article class="project-card" data-category="all" id="project-card-second">
+            <div class="project-media">
+              <img src="assets/images/comingsoon.jpg" alt="Project Kedua (Coming Soon)" class="project-img"
+                loading="lazy">
+              <div class="project-badges">
+                <span class="badge badge-accent">AI & Robotics</span>
+                <span class="badge badge-soon">Coming Soon</span>
+              </div>
+            </div>
+            <div class="project-content">
+              <div class="project-metrics-row">
+                <span class="metric-pill">
+                  <span class="metric-dot" style="background-color: var(--accent-amber);"></span>
+                  In Planning
+                </span>
+                <span class="metric-pill">
+                  <span class="metric-dot" style="background-color: var(--accent-primary);"></span>
+                  Machine Learning
+                </span>
+                <span class="metric-pill">
+                  <span class="metric-dot" style="background-color: var(--accent-purple);"></span>
+                  Robotika
+                </span>
+              </div>
+              <h3 class="project-title">Project Kedua (Coming Soon)</h3>
+              <p class="project-summary">
+                Project machine learning atau robotika berikutnya sedang dalam perencanaan. Perkembangannya akan
+                didokumentasikan disini dan di GitHub.
+              </p>
+              <div class="project-tech-stack">
+                <span class="tech-tag">Python</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://github.com/muhamaddamarp" target="_blank" rel="noopener noreferrer"
+                  class="btn btn-sm btn-outline">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+                  </svg>
+                  <span>GitHub</span>
+                </a>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -396,8 +515,8 @@
           </div>
           <h2 class="section-title">Core Competencies & Stack</h2>
           <p class="section-desc">
-            Alat dan framework yang digunakan sehari-hari untuk meriset, melatih model neural network, serta mendeploy
-            sistem AI berlatensi rendah.
+            Fondasi teknis saya di bidang programming, web development, dan supporting tools. Keahlian ini akan terus
+            bertambah secara dinamis seiring learning process dan project baru.
           </p>
         </div>
 
@@ -407,8 +526,8 @@
               <div class="category-icon-box">💻</div>
               <h3 class="category-title">Pemrograman</h3>
             </div>
-            <p class="category-desc">Core languages and programming paradigms used to build scalable systems, write
-              clean code, and solve computational problems.</p>
+            <p class="category-desc">Core languages and programming paradigms used to learn, practice, build
+              projects, write clean code, and solve computational problems.</p>
             <div class="tech-pill-list">
               <span class="tech-pill"><span class="dot-brand"></span>Python</span>
               <span class="tech-pill"><span class="dot-brand"></span>HTML</span>
@@ -420,10 +539,10 @@
           <div class="skill-category-card">
             <div class="category-header">
               <div class="category-icon-box">🧠</div>
-              <h3 class="category-title">Fullstack Web Development</h3>
+              <h3 class="category-title">Web Development</h3>
             </div>
-            <p class="category-desc">End-to-end web application development, combining interactive user interfaces with
-              robust backend logic.</p>
+            <p class="category-desc">Creating responsive web pages with a focus on clean structure and user experience.
+            </p>
             <div class="tech-pill-list">
               <span class="tech-pill"><span class="dot-brand"></span>JavaScript</span>
               <span class="tech-pill"><span class="dot-brand"></span>Python</span>
@@ -461,7 +580,7 @@
           </div>
           <h2 class="section-title">Education & Experience</h2>
           <p class="section-desc">
-            Riwayat perjalanan pendidikan, publikasi riset, dan implementasi sistem industri nyata.
+            Riwayat perjalanan pendidikan dan proses belajar saya di bidang Kecerdasan Buatan & Robotika.
           </p>
         </div>
 
@@ -546,10 +665,10 @@
               </svg>
               <span>Get in Touch</span>
             </div>
-            <h2 class="contact-title">Let's build intelligent systems together.</h2>
+            <h2 class="contact-title">Let's connect and grow together.</h2>
             <p class="contact-subtitle">
-              Tertarik mendiskusikan peluang kolaborasi model AI, konsultasi arsitektur MLOps,
-              atau rekrutmen posisi Machine Learning Engineer? Mari terhubung!
+              Terbuka untuk diskusi mendalam seputar Artificial Intelligence & Robotics, serta peluang collaboration and
+              internship. Silahkan reach out atau hubungi saya melalui formulir kontak dan email di bawah.
             </p>
 
             <!-- 1-Click Copy Email Pill -->
@@ -606,8 +725,8 @@
               <label for="contact-subject">Topik Pembicaraan</label>
               <select id="contact-subject" name="subject">
                 <option value="recruitment">Peluang Kerja / Full-time Role</option>
-                <option value="project">Konsultasi / Project AI</option>
-                <option value="research">Kolaborasi Riset & Paper</option>
+                <option value="project">Peluang Magang</option>
+                <option value="research">Diskusi / Kolaborasi</option>
                 <option value="other">Pertanyaan Lainnya</option>
               </select>
             </div>
