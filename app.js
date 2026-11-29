@@ -871,18 +871,11 @@ function initNavbarAnimations() {
 }
 
 function initScrollProgressAndNavbar() {
-  const progressBar = document.getElementById('scroll-progress');
   const navbar = document.getElementById('navbar');
   let ticking = false;
 
   const updateScrollUI = () => {
     const scrollTop = window.scrollY || document.documentElement.scrollTop;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = docHeight > 0 ? Math.min(Math.max(scrollTop / docHeight, 0), 1) : 0;
-
-    if (progressBar) {
-      progressBar.style.transform = `scaleX(${progress})`;
-    }
 
     if (navbar) {
       // Shrink height & deepen glassmorphism blur when scrolled

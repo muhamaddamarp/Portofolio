@@ -283,21 +283,8 @@ pre {
 }
 
 /* ===================================================================
-   SCROLL PROGRESS & NAVIGATION BAR
+   NAVIGATION BAR
    =================================================================== */
-.scroll-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 3px;
-  z-index: 200;
-  background: linear-gradient(90deg, var(--accent-primary), var(--accent-purple), var(--accent-emerald));
-  transform-origin: left center;
-  transform: scaleX(0);
-  pointer-events: none;
-  will-change: transform;
-}
 
 /* ---- Navbar entry + shrink & blur on scroll ---- */
 .navbar {
@@ -3372,7 +3359,6 @@ html.js-anim-ready .is-revealed .section-title .word-inner {
   }
 
   .ambient-orb,
-  .scroll-progress,
   .intro-curtain,
   .cursor-follower {
     display: none !important;
