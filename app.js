@@ -675,6 +675,7 @@ function initMotionSystem() {
   }
 
   initTextSplitReveals();
+  initKineticTitles();
   initIntroCurtain(() => {
     const navbar = document.getElementById('navbar');
     if (navbar) navbar.classList.add('nav-ready');
@@ -1457,10 +1458,11 @@ function initInteractivePortrait() {
     });
   }
 
-  const LOGICAL_SIZE = 320;
+  const LOGICAL_W = 460;
+  const LOGICAL_H = 520;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width = LOGICAL_SIZE * dpr;
-  canvas.height = LOGICAL_SIZE * dpr;
+  canvas.width = LOGICAL_W * dpr;
+  canvas.height = LOGICAL_H * dpr;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
   let particles = [];
@@ -1475,24 +1477,27 @@ function initInteractivePortrait() {
 
   const buildParticles = () => {
     const offscreen = document.createElement('canvas');
-    offscreen.width = LOGICAL_SIZE;
-    offscreen.height = LOGICAL_SIZE;
+    offscreen.width = LOGICAL_W;
+    offscreen.height = LOGICAL_H;
     const offCtx = offscreen.getContext('2d', { willReadFrequently: true });
     if (!offCtx) return false;
 
-    const nw = img.naturalWidth || 320;
-    const nh = img.naturalHeight || 320;
-    const cropSize = Math.min(nw, nh);
-    const sx = (nw - cropSize) / 2;
-    const sy = Math.max(0, (nh - cropSize) * 0.22);
+    const nw = img.naturalWidth || LOGICAL_W;
+    const nh = img.naturalHeight || LOGICAL_H;
+    // Fit the image inside the logical canvas (preserve aspect ratio)
+    const scale = Math.min(LOGICAL_W / nw, LOGICAL_H / nh);
+    const drawW = nw * scale;
+    const drawH = nh * scale;
+    const drawX = (LOGICAL_W - drawW) / 2;
+    const drawY = 0;
 
-    offCtx.drawImage(img, sx, sy, cropSize, cropSize, 0, 0, LOGICAL_SIZE, LOGICAL_SIZE);
+    offCtx.clearRect(0, 0, LOGICAL_W, LOGICAL_H);
+    offCtx.drawImage(img, drawX, drawY, drawW, drawH);
 
     let pixelData;
     try {
-      pixelData = offCtx.getImageData(0, 0, LOGICAL_SIZE, LOGICAL_SIZE).data;
+      pixelData = offCtx.getImageData(0, 0, LOGICAL_W, LOGICAL_H).data;
     } catch (err) {
-      // SecurityError when opened directly via file:// without a local server
       wrap.classList.add('is-fallback');
       if (modeBtn) modeBtn.style.display = 'none';
       return false;
@@ -1500,39 +1505,36 @@ function initInteractivePortrait() {
 
     particles = [];
     const step = 5;
-    const center = LOGICAL_SIZE / 2;
-    const maxRadius = center - 12;
-    const fadeStart = maxRadius - 22;
+    const fadeStartY = LOGICAL_H * 0.78;
 
-    for (let y = step / 2; y < LOGICAL_SIZE; y += step) {
-      for (let x = step / 2; x < LOGICAL_SIZE; x += step) {
-        const dx = x - center;
-        const dy = y - center;
-        const dist = Math.hypot(dx, dy);
-        if (dist > maxRadius) continue;
-
-        const idx = (Math.floor(y) * LOGICAL_SIZE + Math.floor(x)) * 4;
+    for (let y = step / 2; y < LOGICAL_H; y += step) {
+      for (let x = step / 2; x < LOGICAL_W; x += step) {
+        const idx = (Math.floor(y) * LOGICAL_W + Math.floor(x)) * 4;
         const r = pixelData[idx];
         const g = pixelData[idx + 1];
         const b = pixelData[idx + 2];
         const a = pixelData[idx + 3];
-        if (a < 30) continue;
+
+        // Skip fully transparent pixels (cutout background)
+        if (a < 40) continue;
+        // Skip near-white areas that are likely bg bleed from JPEG compression
+        if (r > 230 && g > 230 && b > 230 && a > 200) continue;
 
         const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-        const edgeFade = dist > fadeStart ? Math.max(0, 1 - (dist - fadeStart) / (maxRadius - fadeStart)) : 1;
-        const baseSize = 1.45 + (1 - lum / 255) * 0.95;
+        const bottomFade = y > fadeStartY ? Math.max(0, 1 - (y - fadeStartY) / (LOGICAL_H - fadeStartY)) : 1;
+        const baseSize = 1.4 + (1 - lum / 255) * 1.05;
 
         particles.push({
           ox: x,
           oy: y,
-          x: x + (Math.random() - 0.5) * 28,
-          y: y + (Math.random() - 0.5) * 28,
+          x: x + (Math.random() - 0.5) * 36,
+          y: y + (Math.random() - 0.5) * 36,
           vx: 0,
           vy: 0,
           r,
           g,
           b,
-          alpha: (0.88 * edgeFade),
+          alpha: 0.92 * bottomFade,
           baseSize,
           phase: (x + y) * 0.03
         });
@@ -1543,7 +1545,7 @@ function initInteractivePortrait() {
   };
 
   const renderFrame = (time) => {
-    ctx.clearRect(0, 0, LOGICAL_SIZE, LOGICAL_SIZE);
+    ctx.clearRect(0, 0, LOGICAL_W, LOGICAL_H);
     const [ar, ag, ab] = getAccentRgb();
     const isPhotoMode = wrap.classList.contains('is-photo-mode');
 
@@ -1630,8 +1632,8 @@ function initInteractivePortrait() {
 
   const updatePointerPos = (e) => {
     const rect = canvas.getBoundingClientRect();
-    const scaleX = LOGICAL_SIZE / rect.width;
-    const scaleY = LOGICAL_SIZE / rect.height;
+    const scaleX = LOGICAL_W / rect.width;
+    const scaleY = LOGICAL_H / rect.height;
     pointer.x = (e.clientX - rect.left) * scaleX;
     pointer.y = (e.clientY - rect.top) * scaleY;
     pointer.active = true;
@@ -1658,6 +1660,135 @@ function initInteractivePortrait() {
     img.addEventListener('load', startPortrait, { once: true });
     img.addEventListener('error', () => wrap.classList.add('is-fallback'), { once: true });
   }
+}
+
+function initKineticTitles() {
+  const targets = document.querySelectorAll('[data-kinetic-text]');
+  if (!targets.length) return;
+
+  targets.forEach(el => {
+    if (el.dataset.kineticInit) return;
+    el.dataset.kineticInit = 'true';
+
+    // Build .kinetic-char spans — works with or without word-mask split
+    const wordInners = el.querySelectorAll('.word-inner');
+    if (wordInners.length) {
+      wordInners.forEach(inner => {
+        const text = inner.textContent;
+        inner.textContent = '';
+        for (const ch of text) {
+          const span = document.createElement('span');
+          span.className = 'kinetic-char';
+          span.textContent = ch;
+          inner.appendChild(span);
+        }
+      });
+    } else {
+      const words = el.textContent.trim().split(/\s+/);
+      el.textContent = '';
+      words.forEach((word, wIdx) => {
+        const wordSpan = document.createElement('span');
+        wordSpan.className = 'kinetic-word';
+        wordSpan.style.display = 'inline-block';
+        for (const ch of word) {
+          const span = document.createElement('span');
+          span.className = 'kinetic-char';
+          span.textContent = ch;
+          wordSpan.appendChild(span);
+        }
+        el.appendChild(wordSpan);
+        if (wIdx < words.length - 1) el.appendChild(document.createTextNode(' '));
+      });
+    }
+
+    const chars = Array.from(el.querySelectorAll('.kinetic-char')).map(node => ({
+      node,
+      tx: 0, ty: 0, ts: 1, tr: 0,
+      cx: 0, cy: 0, cs: 1, cr: 0,
+      pulse: 0
+    }));
+
+    let rafId = null;
+    let hovering = false;
+
+    const animate = () => {
+      let moving = false;
+      for (let i = 0; i < chars.length; i++) {
+        const c = chars[i];
+        c.pulse *= 0.86;
+        const tY = c.ty - c.pulse * 15;
+        const tS = c.ts + c.pulse * 0.22;
+        c.cx += (c.tx - c.cx) * 0.18;
+        c.cy += (tY - c.cy) * 0.18;
+        c.cs += (tS - c.cs) * 0.18;
+        c.cr += (c.tr - c.cr) * 0.18;
+        if (
+          Math.abs(c.tx - c.cx) > 0.03 || Math.abs(tY - c.cy) > 0.03 ||
+          Math.abs(tS - c.cs) > 0.002 || Math.abs(c.tr - c.cr) > 0.03 ||
+          c.pulse > 0.01
+        ) moving = true;
+        c.node.style.transform = `translate3d(${c.cx.toFixed(2)}px,${c.cy.toFixed(2)}px,0) scale(${c.cs.toFixed(3)}) rotate(${c.cr.toFixed(2)}deg)`;
+      }
+      if (hovering || moving) {
+        rafId = requestAnimationFrame(animate);
+      } else {
+        rafId = null;
+        chars.forEach(c => { c.node.style.transform = ''; });
+      }
+    };
+
+    const ensureLoop = () => { if (!rafId) rafId = requestAnimationFrame(animate); };
+
+    el.addEventListener('pointermove', e => {
+      hovering = true;
+      const repelR = 160;
+      for (let i = 0; i < chars.length; i++) {
+        const c = chars[i];
+        const rect = c.node.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dx = cx - e.clientX;
+        const dy = cy - e.clientY;
+        const dist = Math.hypot(dx, dy);
+        if (dist < repelR) {
+          const str = 1 - dist / repelR;
+          const eased = str * str;
+          c.tx = (dx / (dist || 1)) * eased * 11;
+          c.ty = -eased * 22;
+          c.ts = 1 + eased * 0.38;
+          c.tr = Math.max(-18, Math.min(18, (dx / repelR) * eased * 20));
+          c.node.classList.toggle('is-active-glyph', str > 0.2);
+          c.node.classList.toggle('is-peak-glyph', str > 0.6);
+        } else {
+          c.tx = 0; c.ty = 0; c.ts = 1; c.tr = 0;
+          c.node.classList.remove('is-active-glyph', 'is-peak-glyph');
+        }
+      }
+      ensureLoop();
+    }, { passive: true });
+
+    el.addEventListener('pointerleave', () => {
+      hovering = false;
+      chars.forEach(c => {
+        c.tx = 0; c.ty = 0; c.ts = 1; c.tr = 0;
+        c.node.classList.remove('is-active-glyph', 'is-peak-glyph');
+      });
+      ensureLoop();
+    });
+
+    el.addEventListener('click', e => {
+      chars.forEach((c, idx) => {
+        const rect = c.node.getBoundingClientRect();
+        const dist = Math.abs((rect.left + rect.width / 2) - e.clientX);
+        setTimeout(() => {
+          c.pulse = 1;
+          c.node.classList.add('is-active-glyph');
+          setTimeout(() => { if (!hovering) c.node.classList.remove('is-active-glyph', 'is-peak-glyph'); }, 300);
+          ensureLoop();
+        }, Math.min(300, dist * 0.42 + idx * 7));
+      });
+    });
+  });
 }
 
 function initMagneticButtons() {
