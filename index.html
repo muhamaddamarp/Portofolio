@@ -12,7 +12,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@700;800&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261132">
+  <link rel="stylesheet" href="style.css?v=20261135">
   <script>
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.documentElement.classList.add('js-anim-ready');
@@ -37,6 +37,9 @@
       <span class="curtain-line"></span>
     </div>
   </div>
+
+  <!-- Ambient Cursor-Reactive Dot Grid Background -->
+  <canvas class="bg-dot-grid" id="bg-dot-grid" aria-hidden="true"></canvas>
 
   <!-- Custom Cursor Follower -->
   <div class="cursor-follower" id="cursor-follower" aria-hidden="true">
@@ -63,7 +66,6 @@
         <ul class="nav-links">
           <li><a href="#hero" class="nav-link active" id="nav-link-home">Home</a></li>
           <li><a href="#projects" class="nav-link" id="nav-link-projects">Projects</a></li>
-          <li><a href="#playground" class="nav-link" id="nav-link-playground">AI Demo</a></li>
           <li><a href="#arsenal" class="nav-link" id="nav-link-arsenal">Tech Skill</a></li>
           <li><a href="#experience" class="nav-link" id="nav-link-experience">Experience</a></li>
         </ul>
@@ -178,12 +180,6 @@
                 <polyline points="12 5 19 12 12 19"></polyline>
               </svg>
             </a>
-            <a href="#playground" class="btn btn-secondary" id="hero-btn-playground">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polygon points="5 3 19 12 5 21 5 3"></polygon>
-              </svg>
-              <span>Test Live AI Playground</span>
-            </a>
             <div class="quick-links">
               <a href="https://github.com/muhamaddamarp" target="_blank" rel="noopener noreferrer"
                 class="hero-icon-link" title="GitHub Profile">
@@ -250,125 +246,6 @@
         </div>
       </div>
     </div>
-
-    <!-- Interactive AI Inference Playground -->
-    <section class="playground-section" id="playground">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-tag">
-            <span class="pulse-indicator"></span>
-            <span>Simulated Demo</span>
-          </div>
-          <h2 class="section-title">In-Browser Real-Time AI Inference Playground</h2>
-          <p class="section-desc">
-            A simulated demo that illustrates how text classification (NLP) works. The results are not produced by a
-            real model yet. I will replace it with a real one as I learn.
-          </p>
-        </div>
-
-        <div class="playground-card" id="playground-card">
-          <div class="playground-header">
-            <div class="playground-title-group">
-              <div class="window-dots">
-                <span class="dot dot-red"></span>
-                <span class="dot dot-yellow"></span>
-                <span class="dot dot-green"></span>
-              </div>
-              <span class="playground-model-tag">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <line x1="2" y1="12" x2="22" y2="12"></line>
-                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
-                  </path>
-                </svg>
-                Model: <code>LamorAI-Demo</code> (Simulasi)
-              </span>
-            </div>
-            <div class="playground-latency-badge" id="demo-latency-badge">
-              <span class="latency-dot"></span>
-              <span id="demo-latency-text">Ready • 0.0ms</span>
-            </div>
-          </div>
-
-          <div class="playground-body">
-            <!-- Sample Prompt Buttons -->
-            <div class="sample-prompts">
-              <span class="sample-label">Pilih Preset Contoh:</span>
-              <button class="preset-btn active"
-                data-prompt="LLaMA-3 fine-tuning successfully slashed latency by 45% while maintaining benchmark score.">
-                Optimization Metric
-              </button>
-              <button class="preset-btn"
-                data-prompt="Server encounter CUDA out-of-memory error during distributed multi-GPU training run.">
-                System Bug / Anomaly
-              </button>
-              <button class="preset-btn"
-                data-prompt="How do we connect the Pinecone vector database with our FastAPI retrieval pipeline?">
-                Engineering Query
-              </button>
-            </div>
-
-            <!-- Input Box -->
-            <div class="input-wrapper">
-              <textarea id="playground-input" rows="3"
-                placeholder="Ketik teks input atau prompt Anda di sini untuk diuji..."
-                aria-label="Input teks untuk inferensi AI"></textarea>
-              <div class="input-actions">
-                <span class="char-count" id="char-count">85 karakter</span>
-                <button class="btn btn-primary btn-run" id="btn-run-inference">
-                  <svg class="run-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2.5">
-                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
-                  </svg>
-                  <span>Run Inference</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- Inference Results Panel -->
-            <div class="results-panel" id="results-panel">
-              <div class="results-grid">
-                <!-- Classification & Intent -->
-                <div class="result-box">
-                  <div class="res-label">Detected Intent & Category</div>
-                  <div class="res-value" id="res-category">High-Value Performance Optimization</div>
-                  <div class="confidence-bar-wrap">
-                    <div class="confidence-bar-header">
-                      <span>Model Confidence</span>
-                      <span class="conf-percent" id="conf-percent">98.6%</span>
-                    </div>
-                    <div class="progress-track">
-                      <div class="progress-fill" id="conf-fill" style="width: 98.6%;"></div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Sentiment & Valence -->
-                <div class="result-box">
-                  <div class="res-label">Sentiment & Polarity</div>
-                  <div class="sentiment-pill" id="sentiment-pill">
-                    <span class="sentiment-icon" id="sentiment-icon">📈</span>
-                    <span id="sentiment-text">Strongly Positive (0.94)</span>
-                  </div>
-                  <div class="micro-stats">
-                    <span>Token Count: <strong id="token-count">16</strong></span>
-                    <span>Throughput: <strong id="throughput-val">1,420 tok/s</strong></span>
-                  </div>
-                </div>
-
-                <!-- Embeddings Vector Preview -->
-                <div class="result-box result-box-vector">
-                  <div class="res-label">Dense Vector Embeddings Preview (d=768)</div>
-                  <div class="vector-tokens" id="vector-tokens">
-                    <!-- Tokens populated by JS -->
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <!-- Featured Projects Showcase Section -->
     <section class="projects-section" id="projects">
@@ -782,7 +659,7 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261131"></script>
+  <script src="app.js?v=20261134"></script>
 </body>
 
 </html>

@@ -7,10 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 1. Theme Switcher (Light / Dark Mode)
   initThemeToggle();
 
-  // 2. Interactive AI Playground
-  initPlayground();
-
-  // 3. Project Filter Tabs
+  // 2. Project Filter Tabs
   initProjectFilters();
 
   // 4. Architecture Deep Dive Modal
@@ -60,189 +57,7 @@ function initThemeToggle() {
 }
 
 /* ===================================================================
-   2. INTERACTIVE AI INFERENCE PLAYGROUND
-   =================================================================== */
-function initPlayground() {
-  const input = document.getElementById('playground-input');
-  const runBtn = document.getElementById('btn-run-inference');
-  const charCount = document.getElementById('char-count');
-  const latencyBadge = document.getElementById('demo-latency-text');
-  const presetBtns = document.querySelectorAll('.preset-btn');
-
-  // Output elements
-  const categoryElem = document.getElementById('res-category');
-  const confPercent = document.getElementById('conf-percent');
-  const confFill = document.getElementById('conf-fill');
-  const sentimentPill = document.getElementById('sentiment-pill');
-  const sentimentIcon = document.getElementById('sentiment-icon');
-  const sentimentText = document.getElementById('sentiment-text');
-  const tokenCountElem = document.getElementById('token-count');
-  const throughputElem = document.getElementById('throughput-val');
-  const vectorTokensElem = document.getElementById('vector-tokens');
-
-  // Set default initial value from the first active preset
-  const defaultPrompt = presetBtns[0]?.getAttribute('data-prompt') || '';
-  input.value = defaultPrompt;
-  updateCharCount();
-  runInference(defaultPrompt);
-
-  // Character counter
-  input.addEventListener('input', () => {
-    updateCharCount();
-  });
-
-  function updateCharCount() {
-    charCount.textContent = `${input.value.length} karakter`;
-  }
-
-  // Preset button click handling
-  presetBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      presetBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const prompt = btn.getAttribute('data-prompt');
-      input.value = prompt;
-      updateCharCount();
-      runInference(prompt);
-    });
-  });
-
-  // Run Inference button
-  runBtn.addEventListener('click', () => {
-    const text = input.value.trim();
-    if (!text) {
-      showToast('Silakan masukkan teks atau pilih salah satu preset.');
-      input.focus();
-      return;
-    }
-    runInference(text);
-  });
-
-  function runInference(text) {
-    const playgroundCard = document.getElementById('playground-card');
-    runBtn.classList.add('loading');
-    runBtn.disabled = true;
-    if (playgroundCard) playgroundCard.classList.add('is-inferencing');
-    latencyBadge.textContent = 'Inferencing...';
-
-    // Simulate real ONNX model inference latency (10ms - 22ms)
-    const simulatedLatencyMs = (10 + Math.random() * 8.5).toFixed(1);
-
-    setTimeout(() => {
-      runBtn.classList.remove('loading');
-      runBtn.disabled = false;
-      if (playgroundCard) playgroundCard.classList.remove('is-inferencing');
-      latencyBadge.textContent = `Inference: ${simulatedLatencyMs}ms (FP16)`;
-
-      // Classify text using rule-based sentiment & intent detection
-      const analysis = analyzeInput(text);
-
-      // Smoothly animate UI updates
-      categoryElem.textContent = analysis.category;
-      triggerPopAnimation(categoryElem);
-
-      confPercent.textContent = `${analysis.confidence}%`;
-      confFill.style.width = '0%';
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          confFill.style.width = `${analysis.confidence}%`;
-        });
-      });
-
-      sentimentIcon.textContent = analysis.sentimentIcon;
-      sentimentText.textContent = `${analysis.sentimentLabel} (${analysis.sentimentScore})`;
-      sentimentPill.style.backgroundColor = analysis.sentimentBg;
-      sentimentPill.style.color = analysis.sentimentColor;
-      triggerPopAnimation(sentimentPill);
-
-      tokenCountElem.textContent = analysis.tokens.length;
-      throughputElem.textContent = `${(1200 + Math.floor(Math.random() * 380)).toLocaleString()} tok/s`;
-
-      // Render token chips with staggered spring entrance
-      vectorTokensElem.innerHTML = '';
-      analysis.tokens.forEach((tok, idx) => {
-        const span = document.createElement('span');
-        span.className = 'v-token';
-        span.style.setProperty('--token-index', Math.min(idx, 18));
-        span.textContent = tok;
-        span.title = `Embedding: [${(Math.random() * 0.8 - 0.4).toFixed(3)}, ${(Math.random() * 0.8 - 0.4).toFixed(3)}, ...]`;
-        vectorTokensElem.appendChild(span);
-      });
-
-    }, 380); // Realistic short network/compute delay
-  }
-
-  function triggerPopAnimation(el) {
-    if (!el) return;
-    el.classList.remove('result-pop');
-    void el.offsetWidth;
-    el.classList.add('result-pop');
-  }
-
-  function analyzeInput(str) {
-    const lower = str.toLowerCase();
-    const words = str.match(/\b(\w+)\b/g) || ['token'];
-
-    // Break into mock BPE tokens
-    const tokens = [];
-    words.forEach(w => {
-      if (w.length > 5) {
-        tokens.push(w.slice(0, 3));
-        tokens.push('##' + w.slice(3));
-      } else {
-        tokens.push(w);
-      }
-    });
-
-    let category = 'General Machine Learning Inquiry';
-    let confidence = (94.0 + Math.random() * 5.5).toFixed(1);
-    let sentimentLabel = 'Neutral Technical';
-    let sentimentIcon = '📊';
-    let sentimentScore = '0.50';
-    let sentimentBg = 'var(--bg-surface-subtle)';
-    let sentimentColor = 'var(--text-muted)';
-
-    if (lower.includes('error') || lower.includes('oom') || lower.includes('out-of-memory') || lower.includes('bug') || lower.includes('fail')) {
-      category = 'Infrastructure Anomaly & CUDA Memory Fault';
-      confidence = (97.5 + Math.random() * 2.2).toFixed(1);
-      sentimentLabel = 'Negative (Anomaly Detected)';
-      sentimentIcon = '⚠️';
-      sentimentScore = '-0.86';
-      sentimentBg = 'rgba(239, 68, 68, 0.12)';
-      sentimentColor = '#ef4444';
-    } else if (lower.includes('latency') || lower.includes('slashed') || lower.includes('reduced') || lower.includes('optimization') || lower.includes('faster') || lower.includes('benchmark')) {
-      category = 'Model Latency & Throughput Optimization';
-      confidence = (98.4 + Math.random() * 1.5).toFixed(1);
-      sentimentLabel = 'Strongly Positive (Optimization)';
-      sentimentIcon = '⚡';
-      sentimentScore = '+0.95';
-      sentimentBg = 'var(--accent-emerald-light)';
-      sentimentColor = 'var(--accent-emerald)';
-    } else if (lower.includes('vector') || lower.includes('pinecone') || lower.includes('rag') || lower.includes('fastapi') || lower.includes('database') || lower.includes('retrieval')) {
-      category = 'Retrieval-Augmented Generation Architecture';
-      confidence = (96.8 + Math.random() * 2.8).toFixed(1);
-      sentimentLabel = 'Inquisitive Technical Query';
-      sentimentIcon = '🔍';
-      sentimentScore = '+0.72';
-      sentimentBg = 'var(--accent-light)';
-      sentimentColor = 'var(--accent-primary)';
-    }
-
-    return {
-      category,
-      confidence,
-      sentimentLabel,
-      sentimentIcon,
-      sentimentScore,
-      sentimentBg,
-      sentimentColor,
-      tokens
-    };
-  }
-}
-
-/* ===================================================================
-   3. PROJECT FILTER TABS
+   2. PROJECT FILTER TABS
    =================================================================== */
 function initProjectFilters() {
   const filterBtns = document.querySelectorAll('.filter-btn');
@@ -667,6 +482,7 @@ function initMotionSystem() {
   initScrollProgressAndNavbar();
   initNavScrollSpy();
   initNavbarAnimations();
+  initBackgroundDotGrid(prefersReduced || !finePointer);
 
   if (prefersReduced) {
     const curtain = document.getElementById('intro-curtain');
@@ -1040,8 +856,6 @@ function initScrollReveals() {
   document.querySelectorAll('.section-header, .section-header-row').forEach(el => {
     registerReveal(el, 0);
   });
-
-  registerReveal(document.getElementById('playground-card'), 90);
 
   document.querySelectorAll('.project-card').forEach((card, idx) => {
     registerReveal(card, idx * 110);
@@ -1799,5 +1613,145 @@ function initMagneticButtons() {
       btn.style.transitionDuration = '';
       btn.style.transform = '';
     });
+  });
+}
+
+function initBackgroundDotGrid(staticOnly = false) {
+  const canvas = document.getElementById('bg-dot-grid');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const SPACING = 26;
+  const BASE_RADIUS = 1.05;
+  const PEAK_RADIUS = 1.95;
+  const GLOW_RADIUS = 240;
+
+  let width = 0;
+  let height = 0;
+  let dpr = 1;
+  let rafId = null;
+
+  const pointer = {
+    tx: -9999,
+    ty: -9999,
+    cx: -9999,
+    cy: -9999,
+    active: false
+  };
+
+  const getPalette = () => {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    return isDark
+      ? { rgb: '226, 232, 240', baseAlpha: 0.085, peakAlpha: 0.52 }
+      : { rgb: '15, 23, 42', baseAlpha: 0.075, peakAlpha: 0.42 };
+  };
+
+  const resize = () => {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw();
+  };
+
+  const draw = () => {
+    ctx.clearRect(0, 0, width, height);
+    const { rgb, baseAlpha, peakAlpha } = getPalette();
+    const offsetY = -(window.scrollY % SPACING);
+    const cols = Math.ceil(width / SPACING) + 1;
+    const rows = Math.ceil(height / SPACING) + 2;
+
+    // Draw subtle base grid in one batched path
+    ctx.fillStyle = `rgba(${rgb}, ${baseAlpha})`;
+    ctx.beginPath();
+    for (let r = 0; r < rows; r++) {
+      const y = r * SPACING + offsetY;
+      for (let c = 0; c < cols; c++) {
+        const x = c * SPACING + SPACING * 0.5;
+        ctx.moveTo(x + BASE_RADIUS, y);
+        ctx.arc(x, y, BASE_RADIUS, 0, Math.PI * 2);
+      }
+    }
+    ctx.fill();
+
+    // Highlight dots inside cursor spotlight
+    if (!staticOnly && pointer.cx > -GLOW_RADIUS && pointer.cy > -GLOW_RADIUS) {
+      const minC = Math.max(0, Math.floor((pointer.cx - GLOW_RADIUS) / SPACING));
+      const maxC = Math.min(cols - 1, Math.ceil((pointer.cx + GLOW_RADIUS) / SPACING));
+      const minR = Math.max(0, Math.floor((pointer.cy - offsetY - GLOW_RADIUS) / SPACING));
+      const maxR = Math.min(rows - 1, Math.ceil((pointer.cy - offsetY + GLOW_RADIUS) / SPACING));
+
+      for (let r = minR; r <= maxR; r++) {
+        const y = r * SPACING + offsetY;
+        const dy = y - pointer.cy;
+        for (let c = minC; c <= maxC; c++) {
+          const x = c * SPACING + SPACING * 0.5;
+          const dx = x - pointer.cx;
+          const dist = Math.hypot(dx, dy);
+          if (dist < GLOW_RADIUS) {
+            const t = 1 - dist / GLOW_RADIUS;
+            const eased = t * t;
+            const alpha = baseAlpha + (peakAlpha - baseAlpha) * eased;
+            const radius = BASE_RADIUS + (PEAK_RADIUS - BASE_RADIUS) * eased;
+            ctx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(x, y, radius, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+    }
+  };
+
+  const tick = () => {
+    const dx = pointer.tx - pointer.cx;
+    const dy = pointer.ty - pointer.cy;
+    pointer.cx += dx * 0.16;
+    pointer.cy += dy * 0.16;
+    draw();
+
+    if (pointer.active || Math.abs(dx) > 0.35 || Math.abs(dy) > 0.35) {
+      rafId = requestAnimationFrame(tick);
+    } else {
+      rafId = null;
+    }
+  };
+
+  const scheduleTick = () => {
+    if (!rafId) rafId = requestAnimationFrame(tick);
+  };
+
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+  window.addEventListener('scroll', () => {
+    if (!rafId) draw();
+  }, { passive: true });
+
+  if (!staticOnly) {
+    window.addEventListener('pointermove', (e) => {
+      if (pointer.cx < -1000) {
+        pointer.cx = e.clientX;
+        pointer.cy = e.clientY;
+      }
+      pointer.tx = e.clientX;
+      pointer.ty = e.clientY;
+      pointer.active = true;
+      scheduleTick();
+    }, { passive: true });
+
+    document.addEventListener('mouseleave', () => {
+      pointer.active = false;
+      pointer.tx = -9999;
+      pointer.ty = -9999;
+      scheduleTick();
+    });
+  }
+
+  new MutationObserver(() => draw()).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme']
   });
 }
