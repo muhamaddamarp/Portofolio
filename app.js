@@ -539,35 +539,79 @@ function initIntroCurtain(onRevealStart) {
 }
 
 function initTextSplitReveals() {
-  const titles = document.querySelectorAll('.hero-title, .section-title');
+  const titles = document.querySelectorAll('.hero-title, .section-title, .hero-slogan');
   titles.forEach(title => {
     if (title.dataset.splitDone) return;
     title.dataset.splitDone = 'true';
 
-    const words = title.textContent.trim().split(/\s+/);
-    title.textContent = '';
+    const isSlogan = title.classList.contains('hero-slogan');
 
-    words.forEach((word, idx) => {
-      const mask = document.createElement('span');
-      mask.className = 'word-mask';
+    if (isSlogan) {
+      // Preserve the .slogan-accent span on the last word
+      const accentSpan = title.querySelector('.slogan-accent');
+      const plainBefore = accentSpan
+        ? (title.firstChild && title.firstChild.nodeType === Node.TEXT_NODE
+            ? title.firstChild.textContent
+            : '')
+        : title.textContent.trim();
+      const accentWord = accentSpan ? accentSpan.textContent.trim() : null;
 
-      const inner = document.createElement('span');
-      inner.className = 'word-inner';
-      inner.style.setProperty('--word-index', idx);
-      inner.textContent = word;
+      title.textContent = '';
 
-      mask.appendChild(inner);
-      title.appendChild(mask);
+      const beforeWords = plainBefore.trim().split(/\s+/);
+      const allWords = accentWord ? [...beforeWords, accentWord] : beforeWords;
 
-      if (idx < words.length - 1) {
-        title.appendChild(document.createTextNode(' '));
-      }
-    });
+      allWords.forEach((word, idx) => {
+        const mask = document.createElement('span');
+        mask.className = 'word-mask';
+
+        const inner = document.createElement('span');
+        inner.className = 'word-inner';
+        inner.style.setProperty('--word-index', idx);
+
+        if (accentWord && idx === allWords.length - 1) {
+          const accent = document.createElement('span');
+          accent.className = 'slogan-accent';
+          accent.textContent = word;
+          inner.appendChild(accent);
+        } else {
+          inner.textContent = word;
+        }
+
+        mask.appendChild(inner);
+        title.appendChild(mask);
+
+        if (idx < allWords.length - 1) {
+          title.appendChild(document.createTextNode(' '));
+        }
+      });
+    } else {
+      const words = title.textContent.trim().split(/\s+/);
+      title.textContent = '';
+
+      words.forEach((word, idx) => {
+        const mask = document.createElement('span');
+        mask.className = 'word-mask';
+
+        const inner = document.createElement('span');
+        inner.className = 'word-inner';
+        inner.style.setProperty('--word-index', idx);
+        inner.textContent = word;
+
+        mask.appendChild(inner);
+        title.appendChild(mask);
+
+        if (idx < words.length - 1) {
+          title.appendChild(document.createTextNode(' '));
+        }
+      });
+    }
   });
 }
 
 function initHeroEntrance() {
   const heroTitle = document.querySelector('.hero-title');
+  const heroSlogan = document.querySelector('.hero-slogan');
   const heroSequence = [
     document.querySelector('.hero-badge'),
     document.querySelector('.hero-profile-aside'),
@@ -584,6 +628,7 @@ function initHeroEntrance() {
   requestAnimationFrame(() => {
     requestAnimationFrame(() => {
       if (heroTitle) heroTitle.classList.add('is-visible');
+      if (heroSlogan) heroSlogan.classList.add('is-visible');
       heroSequence.forEach(el => el.classList.add('is-visible'));
     });
   });

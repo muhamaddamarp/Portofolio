@@ -875,27 +875,6 @@ pre {
   letter-spacing: -0.03em;
   line-height: 1.15;
   margin-bottom: 1.85rem;
-  /* hidden until typewriter starts */
-  visibility: hidden;
-}
-
-/* Typewriter cursor */
-.slogan-cursor {
-  display: inline-block;
-  font-weight: 300;
-  color: var(--accent-primary);
-  margin-left: 1px;
-  animation: sloganBlink 0.75s step-end infinite;
-}
-
-.slogan-cursor--done {
-  animation: none;
-  opacity: 0;
-}
-
-@keyframes sloganBlink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
 }
 
 .hero-slogan .slogan-accent {
@@ -2960,6 +2939,7 @@ html.js-anim-ready .intro-curtain.is-done {
 
 /* Unclip after hero/section reveal so kinetic chars can jump/scale freely on hover */
 html.js-anim-ready .hero-title.is-visible .word-mask,
+html.js-anim-ready .hero-slogan.is-visible .word-mask,
 html.js-anim-ready .is-revealed .section-title.kinetic-title .word-mask {
   overflow: visible;
 }
@@ -2997,12 +2977,14 @@ html.js-anim-ready .is-revealed .section-title.kinetic-title .word-mask {
 }
 
 html.js-anim-ready .hero-title .word-inner,
+html.js-anim-ready .hero-slogan .word-inner,
 html.js-anim-ready .section-title .word-inner {
   opacity: 0;
   transform: translateY(115%) rotate(1.5deg);
 }
 
 html.js-anim-ready .hero-title.is-visible .word-inner,
+html.js-anim-ready .hero-slogan.is-visible .word-inner,
 html.js-anim-ready .is-revealed .section-title .word-inner {
   opacity: 1;
   transform: translateY(0) rotate(0deg);
