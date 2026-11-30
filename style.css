@@ -2504,7 +2504,29 @@ pre {
   }
 
   .floating-pill {
-    display: none;
+    font-size: 0.68rem;
+    padding: 0.34rem 0.65rem;
+    gap: 0.35rem;
+  }
+
+  .pill-tl {
+    top: 3%;
+    left: 0;
+  }
+
+  .pill-tr {
+    top: 5%;
+    right: 0;
+  }
+
+  .pill-bl {
+    bottom: 20%;
+    left: 0;
+  }
+
+  .pill-br {
+    bottom: 18%;
+    right: 0;
   }
 
   .interactive-portrait-wrap {
