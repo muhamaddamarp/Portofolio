@@ -595,10 +595,8 @@ function initNavbarAnimations() {
   const mobileToggle = document.getElementById('mobile-toggle');
   const navMenu = document.getElementById('nav-menu');
 
-  // ── 1. Text Scramble for [Lamor.AI] logo (on entry + hover) ──
+  // ── 1. Text Scramble for [DAMARTIFICIAL] logo (on entry + hover) ──
   if (brandLogo) {
-    const brandNameEl = brandLogo.querySelector('.brand-name');
-    const brandExtEl = brandLogo.querySelector('.brand-ext');
     const scrambleChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%&*';
 
     const scrambleElement = (el, finalText, durationMs = 520) => {
@@ -636,12 +634,21 @@ function initNavbarAnimations() {
       el._scrambleRaf = requestAnimationFrame(tick);
     };
 
-    const nameFinal = brandNameEl ? brandNameEl.textContent.trim() : 'Lamor';
-    const extFinal = brandExtEl ? brandExtEl.textContent.trim() : 'AI';
-
     const runLogoScramble = () => {
-      scrambleElement(brandNameEl, nameFinal, 540);
-      scrambleElement(brandExtEl, extFinal, 420);
+      const prefixEl = brandLogo.querySelector('.brand-prefix');
+      const accentEl = brandLogo.querySelector('.brand-accent');
+      const suffixEl = brandLogo.querySelector('.brand-suffix');
+
+      if (prefixEl && accentEl && suffixEl) {
+        scrambleElement(prefixEl, 'DAM', 380);
+        scrambleElement(accentEl, 'AR', 440);
+        scrambleElement(suffixEl, 'TIFICIAL', 540);
+      } else {
+        const brandNameEl = brandLogo.querySelector('.brand-name');
+        const brandExtEl = brandLogo.querySelector('.brand-ext');
+        if (brandNameEl) scrambleElement(brandNameEl, brandNameEl.textContent.trim(), 540);
+        if (brandExtEl) scrambleElement(brandExtEl, brandExtEl.textContent.trim(), 420);
+      }
     };
 
     brandLogo.addEventListener('mouseenter', runLogoScramble);
