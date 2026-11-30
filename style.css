@@ -24,8 +24,8 @@
   /* Precision Cyan / Blue */
   --accent-primary-hover: #0369a1;
   --accent-light: #e0f2fe;
-  --accent-emerald: #059669;
-  /* Production Active / Online */
+  --accent-emerald: #047857;
+  /* Production Active / Online (WCAG AA >= 4.5:1 on #ecfdf5) */
   --accent-emerald-light: #ecfdf5;
   --accent-amber: #d97706;
   --accent-amber-light: #fef3c7;
