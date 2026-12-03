@@ -1,6 +1,6 @@
 /**
- * M Damar Pangestu - Machine Learning & AI Systems Engineer Portfolio
- * Interactive Functionality & Real-time AI Playground Simulator
+ * M Damar Pangestu - AI & Robotics Engineer Portfolio
+ * Interactive Functionality & Fluid Motion System
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -33,17 +33,16 @@ function initThemeToggle() {
   const toggleBtn = document.getElementById('theme-toggle');
   const root = document.documentElement;
 
-  // Retrieve saved theme or system preference
+  // Retrieve saved theme or default to dark futuristic theme
   const savedTheme = localStorage.getItem('theme');
   if (savedTheme) {
     root.setAttribute('data-theme', savedTheme);
-  } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-    // If system is dark, default to light as user requested Clean Minimalist (light) default
-    root.setAttribute('data-theme', 'light');
+  } else {
+    root.setAttribute('data-theme', 'dark');
   }
 
   toggleBtn.addEventListener('click', () => {
-    const currentTheme = root.getAttribute('data-theme') || 'light';
+    const currentTheme = root.getAttribute('data-theme') || 'dark';
     const newTheme = currentTheme === 'light' ? 'dark' : 'light';
     root.setAttribute('data-theme', newTheme);
     localStorage.setItem('theme', newTheme);
@@ -1331,7 +1330,7 @@ function initInteractivePortrait() {
 
   const getAccentRgb = () => {
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    return isDark ? [56, 189, 248] : [2, 132, 199];
+    return isDark ? [76, 229, 245] : [21, 76, 97];
   };
 
   const buildParticles = () => {
@@ -1696,7 +1695,7 @@ function initBackgroundDotGrid(staticOnly = false) {
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
     return isDark
       ? { rgb: '226, 232, 240', baseAlpha: 0.085, peakAlpha: 0.52 }
-      : { rgb: '15, 23, 42', baseAlpha: 0.075, peakAlpha: 0.42 };
+      : { rgb: '21, 76, 97', baseAlpha: 0.085, peakAlpha: 0.42 };
   };
 
   const resize = () => {
