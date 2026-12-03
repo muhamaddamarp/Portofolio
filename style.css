@@ -2128,9 +2128,20 @@ pre {
   padding: 3rem;
   box-shadow: var(--shadow-sm);
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 3.5rem;
   align-items: flex-start;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.contact-info {
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .contact-title {
@@ -2153,6 +2164,11 @@ pre {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.75rem;
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  box-sizing: border-box;
   background-color: var(--bg-surface-subtle);
   border: 1px solid var(--border-color);
   padding: 0.75rem 1rem;
@@ -2203,6 +2219,7 @@ pre {
 .email-details {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .email-label {
@@ -2215,9 +2232,10 @@ pre {
 
 .email-address {
   font-family: var(--font-mono);
-  font-size: 0.92rem;
+  font-size: clamp(0.75rem, 3.2vw, 0.92rem);
   font-weight: 600;
   color: var(--text-main);
+  overflow-wrap: anywhere;
 }
 
 .copy-btn {
@@ -2285,12 +2303,20 @@ pre {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .form-group {
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .form-group label {
@@ -2302,6 +2328,9 @@ pre {
 .form-group input,
 .form-group select,
 .form-group textarea {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
   font-family: var(--font-sans);
   font-size: 0.92rem;
   padding: 0.75rem 0.9rem;
@@ -2609,7 +2638,7 @@ pre {
   }
 
   .contact-card {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2.5rem;
     padding: 2rem;
   }
@@ -2709,6 +2738,18 @@ pre {
 
   .cv-btn {
     display: none;
+  }
+
+  .contact-card {
+    padding: 1.35rem;
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .email-copy-pill {
+    flex-wrap: wrap;
+    gap: 0.75rem;
   }
 }
 
